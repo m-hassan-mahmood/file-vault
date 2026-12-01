@@ -7,4 +7,7 @@
 const appId = process.env.AWS_APP_ID ?? 'd27on6msjkk45h';
 const branch = (process.env.AWS_BRANCH ?? 'main').replace(/[^a-zA-Z0-9-]/g, '-');
 
+/** Suffix that keeps account-wide names (dashboards, alarms) unique per app and branch. */
+export const DEPLOYMENT_SUFFIX = `${appId}-${branch}`;
+
 export const ALLOWED_ORIGINS = [`https://${branch}.${appId}.amplifyapp.com`, 'http://localhost:5173'];

@@ -9,7 +9,9 @@ import { postConfirmation } from './auth/post-confirmation/resource';
 import { data } from './data/resource';
 import { storage } from './storage/resource';
 import { fileUrl } from './functions/file-url/resource';
-import { ALLOWED_ORIGINS } from './origins';
+import { ALLOWED_ORIGINS, DEPLOYMENT_SUFFIX } from './origins';
+
+const DASHBOARD_NAME = `file-vault-${DEPLOYMENT_SUFFIX}`;
 
 const backend = defineBackend({
   auth,
@@ -109,7 +111,7 @@ const appSyncMetric = (metricName: string, statistic = 'Sum') =>
   });
 
 const lambdaErrorAlarm = new cloudwatch.Alarm(monitoringStack, 'FileUrlLambdaErrors', {
-  alarmName: 'file-vault-lambda-errors',
+  alarmName: `file-vault-lambda-errors-${DEPLOYMENT_SUFFIX}`,
   alarmDescription: 'file-url Lambda returned errors in the last 5 minutes',
   metric: fileFn.metricErrors({ period }),
   threshold: 1,
@@ -119,7 +121,7 @@ const lambdaErrorAlarm = new cloudwatch.Alarm(monitoringStack, 'FileUrlLambdaErr
 });
 
 const dashboard = new cloudwatch.Dashboard(monitoringStack, 'FileVaultDashboard', {
-  dashboardName: 'file-vault',
+  dashboardName: DASHBOARD_NAME,
 });
 dashboard.addWidgets(
   new cloudwatch.AlarmStatusWidget({ title: 'Alarms', alarms: [lambdaErrorAlarm], width: 24, height: 3 }),
@@ -151,7 +153,7 @@ dashboard.addWidgets(
 backend.addOutput({
   custom: {
     restApiUrl: api.url,
-    dashboardName: 'file-vault',
+    dashboardName: DASHBOARD_NAME,
     alarmName: lambdaErrorAlarm.alarmName,
   },
 });
