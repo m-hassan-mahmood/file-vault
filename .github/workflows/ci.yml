@@ -18,7 +18,9 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
+      # npm ci rejects Amplify's bundled dependencies as "missing from lock file"; npm install still uses the lock file.
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
       - name: Lint (oxlint)
         run: npm run lint
       - name: Format check (Prettier)
