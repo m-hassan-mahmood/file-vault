@@ -9,8 +9,7 @@ import { postConfirmation } from './auth/post-confirmation/resource';
 import { data } from './data/resource';
 import { storage } from './storage/resource';
 import { fileUrl } from './functions/file-url/resource';
-
-const ALLOWED_ORIGINS = ['https://main.d27on6msjkk45h.amplifyapp.com', 'http://localhost:5173'];
+import { ALLOWED_ORIGINS } from './origins';
 
 const backend = defineBackend({
   auth,

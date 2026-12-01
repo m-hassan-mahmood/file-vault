@@ -1,0 +1,10 @@
+/**
+ * Browser origins allowed to call the REST API.
+ * Amplify Hosting sets AWS_APP_ID and AWS_BRANCH during its builds, so each
+ * branch deployment allows its own URL. Local sandboxes fall back to the
+ * original CLI-deployed app.
+ */
+const appId = process.env.AWS_APP_ID ?? 'd27on6msjkk45h';
+const branch = (process.env.AWS_BRANCH ?? 'main').replace(/[^a-zA-Z0-9-]/g, '-');
+
+export const ALLOWED_ORIGINS = [`https://${branch}.${appId}.amplifyapp.com`, 'http://localhost:5173'];

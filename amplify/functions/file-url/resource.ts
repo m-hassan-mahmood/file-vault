@@ -1,4 +1,5 @@
 import { defineFunction } from '@aws-amplify/backend';
+import { ALLOWED_ORIGINS } from '../../origins';
 
 export const fileUrl = defineFunction({
   name: 'file-url',
@@ -8,6 +9,6 @@ export const fileUrl = defineFunction({
   environment: {
     URL_TTL_SECONDS: '300',
     MAX_BYTES: String(10 * 1024 * 1024),
-    ALLOWED_ORIGINS: 'https://main.d27on6msjkk45h.amplifyapp.com,http://localhost:5173',
+    ALLOWED_ORIGINS: ALLOWED_ORIGINS.join(','),
   },
 });
