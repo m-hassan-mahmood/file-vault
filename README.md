@@ -2,7 +2,7 @@
 
 A serverless file saving app on AWS, built for the Introduction to Cloud Computing final project (21L-7585, FAST-NU Lahore, Fall 2026).
 
-**Live:** https://main.d27on6msjkk45h.amplifyapp.com
+**Live:** https://main.d4lmh9dsch5d4.amplifyapp.com
 
 Signed-in users upload, list, open and delete their own files. Everything runs in `ap-southeast-2` on the AWS Free plan.
 
