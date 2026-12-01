@@ -1,0 +1,141 @@
+:root {
+  --bg: #f6f7f9;
+  --card: #ffffff;
+  --text: #16181d;
+  --muted: #5d6470;
+  --line: #e2e5ea;
+  --accent: #2f5bea;
+  --danger: #c4372c;
+  --ok: #1d7a46;
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+body {
+  margin: 0;
+}
+.shell {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 32px 16px 64px;
+}
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+h1 {
+  margin: 0;
+  font-size: 1.6rem;
+}
+h2 {
+  font-size: 1.1rem;
+  margin: 28px 0 12px;
+}
+.muted {
+  color: var(--muted);
+  margin: 4px 0 0;
+}
+.small {
+  font-size: 0.85rem;
+}
+.drop {
+  background: var(--card);
+  border: 2px dashed var(--line);
+  border-radius: 12px;
+  padding: 28px 16px;
+  text-align: center;
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+}
+.drop.busy {
+  opacity: 0.6;
+}
+.drop p {
+  margin: 0;
+}
+button,
+.primary {
+  font: inherit;
+  border-radius: 8px;
+  padding: 7px 14px;
+  cursor: pointer;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--text);
+}
+.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  display: inline-block;
+}
+.ghost {
+  background: transparent;
+}
+.danger {
+  color: var(--danger);
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.msg {
+  padding: 10px 14px;
+  border-radius: 8px;
+  margin-top: 16px;
+}
+.msg.ok {
+  background: #e7f5ec;
+  color: var(--ok);
+}
+.msg.error {
+  background: #fbeaea;
+  color: var(--danger);
+}
+.table-wrap {
+  overflow-x: auto;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th,
+td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.95rem;
+}
+th {
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+tr:last-child td {
+  border-bottom: none;
+}
+td.name {
+  word-break: break-all;
+}
+td.actions {
+  white-space: nowrap;
+  text-align: right;
+}
+td.actions button {
+  margin-left: 6px;
+}
+[data-amplify-authenticator] {
+  padding: 48px 16px;
+}
