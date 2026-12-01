@@ -8,15 +8,15 @@ Signed-in users upload, list, open and delete their own files. Everything runs i
 
 ## Architecture
 
-| Part | Service |
-| --- | --- |
-| Hosting and CI/CD | AWS Amplify Hosting (Gen 2), `amplify.yml` |
-| Sign-in | Amazon Cognito user pool, groups `Admins` and `Users` |
-| Default group | Post Confirmation Lambda (`amplify/auth/post-confirmation`) |
-| REST API | API Gateway + Lambda `file-url` (`amplify/functions/file-url`), Cognito authorizer |
-| Files | Private S3 bucket, 5-minute presigned URLs, 10 MB limit |
-| GraphQL API | AWS AppSync + DynamoDB (`FileRecord`, owner-based access) |
-| Monitoring | CloudWatch dashboard `file-vault`, alarm `file-vault-lambda-errors` |
+| Part              | Service                                                                            |
+| ----------------- | ---------------------------------------------------------------------------------- |
+| Hosting and CI/CD | AWS Amplify Hosting (Gen 2), `amplify.yml`                                         |
+| Sign-in           | Amazon Cognito user pool, groups `Admins` and `Users`                              |
+| Default group     | Post Confirmation Lambda (`amplify/auth/post-confirmation`)                        |
+| REST API          | API Gateway + Lambda `file-url` (`amplify/functions/file-url`), Cognito authorizer |
+| Files             | Private S3 bucket, 5-minute presigned URLs, 10 MB limit                            |
+| GraphQL API       | AWS AppSync + DynamoDB (`FileRecord`, owner-based access)                          |
+| Monitoring        | CloudWatch dashboard `file-vault`, alarm `file-vault-lambda-errors`                |
 
 The API Gateway, CloudWatch and AppSync logging pieces are custom CDK in `amplify/backend.ts`.
 
